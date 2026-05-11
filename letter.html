@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Love Letter</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    position:relative;
+}
+
+/* Floating Pictures */
+.floating-photo{
+    position:absolute;
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    animation:floatPhoto linear infinite;
+    opacity:0.8;
+}
+
+@keyframes floatPhoto{
+
+    0%{
+        transform:translateY(100vh);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* PASSWORD PAGE */
+
+.login-box{
+    width:350px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    color:white;
+    animation:fadeIn 1.5s ease;
+}
+
+.login-box h1{
+    margin-bottom:10px;
+    font-size:40px;
+}
+
+.login-box p{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    margin-bottom:15px;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff1e4d;
+    transform:scale(1.03);
+}
+
+.error{
+    margin-top:10px;
+    color:white;
+}
+
+/* IMAGE PAGE */
+
+.gallery-page{
+    display:none;
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+
+.gallery-page h1{
+    color:white;
+    margin-bottom:20px;
+    font-size:35px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.gallery img{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid white;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* LETTER PAGE */
+
+.letter-page{
+    display:none;
+    width:90%;
+    max-width:700px;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    animation:openLetter 1.5s ease;
+}
+
+.letter-page h2{
+    text-align:center;
+    color:#ff4d6d;
+    margin-bottom:20px;
+    font-size:35px;
+}
+
+.letter-page p{
+    color:#444;
+    line-height:1.9;
+    font-size:18px;
+}
+
+.signature{
+    text-align:right;
+    margin-top:25px;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+
+.big-heart{
+    text-align:center;
+    font-size:50px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes openLetter{
+
+    from{
+        opacity:0;
+        transform:scale(0.5) rotateX(90deg);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) rotateX(0);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Pictures -->
+
+<img src="img/moiro3.jpg" class="floating-photo" style="left:50%; top:80%; animation-duration:6s;">
+
+<img src="img/moiro1.jpg" class="floating-photo" style="left:35%; top:60%; animation-duration:8s;">
+
+<img src="img/moiro2.jpg" class="floating-photo" style="left:65%; top:60%; animation-duration:7s;">
+
+<img src="img/moiro3.jpg" class="floating-photo" style="left:20%; top:40%; animation-duration:9s;">
+
+<img src="img/moiro4.jpg" class="floating-photo" style="left:80%; top:40%; animation-duration:5s;">
+
+<img src="img/moiro1.jpg" class="floating-photo" style="left:10%; top:20%; animation-duration:10s;">
+
+<img src="img/moiro.jpg" class="floating-photo" style="left:90%; top:20%; animation-duration:6s;">
+
+<!-- PASSWORD PAGE -->
+
+<div class="login-box" id="loginPage">
+
+    <h1>🔒</h1>
+
+    <p>Only my love can open this 💌</p>
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="checkPassword()">Open</button>
+
+    <div class="error" id="error"></div>
+
+</div>
+
+<!-- IMAGE PAGE -->
+
+<div class="gallery-page" id="galleryPage">
+
+    <h1>💖 Our Memories 💖</h1>
+
+    <div class="gallery">
+
+        <img src="img/moira.jpg">
+
+
+        <img src="img/moira2.jpg">
+
+        <img src="img/moira3.jpg">
+
+        <img src="img/moira4.jpg">
+
+    </div>
+
+    <button onclick="openLetterPage()">💌</button>
+
+</div>
+
+<!-- LETTER PAGE -->
+
+<div class="letter-page" id="letterPage">
+
+    <div class="big-heart">❤️</div>
+
+    <h2>To My Love</h2>
+
+    <p>
+        Hi lods,
+        <br><br>
+
+        I just want you to know how much you mean to me.
+        Every moment with you feels special, and every smile
+        you give makes my day complete.
+        <br><br>
+
+        Thank you for staying, understanding me,
+        and loving me even on my worst days.
+        I appreciate every little thing you do.
+        <br><br>
+
+        No matter what happens,
+        I will always choose you,
+        care for you,
+        and love you with all my heart.
+        <br><br>
+
+        You are my happiness,
+        my comfort,
+        and my favorite person.
+        ❤️
+    </p>
+
+    <div class="signature">
+        — imong iro arf💌
+    </div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="audio/Panaginip.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+    const password = document.getElementById("password").value;
+
+    const correctPassword = "iloveyou";
+
+    if(password === correctPassword){
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("galleryPage").style.display = "block";
+
+        // Hide floating photos on gallery page
+        document.querySelectorAll('.floating-photo').forEach(img => img.style.display = 'none');
+
+    }
+
+    else{
+
+        document.getElementById("err or").innerHTML = "Wrong password 💔";
+
+    }
+
+}
+
+function openLetterPage(){
+
+    document.getElementById("galleryPage").style.display = "none";
+
+    document.getElementById("letterPage").style.display = "block";
+
+    // Keep floating photos hidden on letter page
+    document.querySelectorAll('.floating-photo').forEach(img => img.style.display = 'none');
+
+    // Play background music
+    const music = document.getElementById('bgMusic');
+    if (music) {
+        music.play().catch(e => console.log('Audio play failed:', e));
+    }
+
+}
+
+</script>
+
+</body>
+</html>
